@@ -4,6 +4,7 @@ from routers import analyze
 
 from routers import upload
 from routers import rewrite
+from routers import cover_letter
 
 app = FastAPI()
 
@@ -32,6 +33,8 @@ app.include_router(
     rewrite.router,
     prefix="/api"
 )
+
+app.include_router(cover_letter.router, prefix="/api")
 
 @app.get("/")
 def home():
