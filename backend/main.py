@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from routers import analyze
 
 from routers import upload
+from routers import rewrite
 
 app = FastAPI()
 
@@ -24,6 +25,11 @@ app.include_router(
 
 app.include_router(
     analyze.router,
+    prefix="/api"
+)
+
+app.include_router(
+    rewrite.router,
     prefix="/api"
 )
 
