@@ -259,21 +259,60 @@ def analyze_resume_gaps(resume_data, jd_data, match_result):
     """
     Analyze resume gaps with hybrid logic.
 
-    Python rules detect objective strengths and weaknesses first. Gemini is used
-    only to turn those findings into concise final recommendations.
+    Python rules detect objective strengths and weaknesses first.
+    Recommendations are generated locally to avoid Gemini quota issues.
     """
-    resume_data = _require_dict(resume_data, "resume_data")
-    jd_data = _require_dict(jd_data, "jd_data")
-    match_result = _require_dict(match_result, "match_result")
+    resume_data = _require_dict(
+        resume_data,
+        "resume_data"
+    )
 
-    findings = _build_rule_based_findings(resume_data, jd_data, match_result)
-    recommendations = _generate_recommendations(
-        findings["strengths"],
-        findings["weaknesses"],
+    jd_data = _require_dict(
+        jd_data,
+        "jd_data"
+    )
+
+    match_result = _require_dict(
+        match_result,
+        "match_result"
+    )
+
+    findings = _build_rule_based_findings(
         resume_data,
         jd_data,
-        match_result,
+        match_result
     )
+
+    recommendations = []
+
+    missing_skills = match_result.get(
+        "missing_skills",
+        []
+    )
+
+    if missing_skills:
+        recommendations.append(
+            f"Learn these missing skills: {', '.join(missing_skills[:5])}"
+        )
+
+    if not resume_data.get("projects"):
+        recommendations.append(
+            "Add 2–3 projects relevant to the target role."
+        )
+
+    if not resume_data.get("experience"):
+        recommendations.append(
+            "Add internships or practical experience."
+        )
+
+    if not _has_quantified_achievements(
+        resume_data.get("raw_text", "")
+    ):
+        recommendations.append(
+            "Add measurable achievements with percentages and numbers."
+        )
+
+    recommendations = recommendations[:5]
 
     return {
         "strengths": findings["strengths"],

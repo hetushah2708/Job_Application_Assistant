@@ -143,7 +143,8 @@ def analyze_jd(job_description):
             },
         )
     except Exception as exc:
-        raise RuntimeError("Gemini API request failed while analyzing JD.") from exc
+        print("GEMINI ERROR:", exc)
+        raise RuntimeError(f"Gemini API request failed: {str(exc)}") from exc
 
     content = getattr(response, "text", None)
 
