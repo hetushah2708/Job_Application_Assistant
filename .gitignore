@@ -1,0 +1,22 @@
+# Python
+backend/venv/
+backend/__pycache__/
+*.pyc
+
+# uploads
+backend/uploads/
+
+# env
+backend/.env
+
+# node
+frontend/node_modules/
+
+# build
+frontend/dist/
+
+# vscode
+.vscode/
+
+# OS
+.DS_Store
